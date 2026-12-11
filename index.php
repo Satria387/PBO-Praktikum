@@ -1,7 +1,7 @@
 <?php
 
 //untuk memanggil property constant 
-require('./PropertyConstant.php');
+require_once('./PropertyConstant.php');
 
 use Pbo\MarketPlace\Produk;
 

@@ -1,9 +1,13 @@
 <?php
 
 //untuk memanggil property constant 
-require('./Jasa.php');
+require_once('./Qris.php');
+require_once('./Jasa.php');
+require_once('./VirtualAccount.php');
 
 use Pbo\MarketPlace\Jasa;
+use Pbo\MarketPlace\VirtualAccount;
+use Pbo\MarketPlace\Qris;
 
 //object
 $produk = new Jasa();
@@ -26,4 +30,5 @@ echo "<br/>";
 echo "Total harga setelah pajak: . Rp". $produk->total();
 
 echo "<br>";
-echo "metode pembayaran: ". $produk->payment('transfer');
+echo "metode pembayaran: ". $produk->payment(new VirtualAccount());
+echo "metode pembayaran: ". $produk->payment(new Qris());
